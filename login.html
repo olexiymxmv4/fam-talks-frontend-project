@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAM-TALKS - Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="brand-link">
+            <img src="assets/img/logo.jpg" width="50" height="50" alt="">
+            FAM-TALKS
+            </a>            
+            <div class="header-buttons">
+                <button id="theme-btn" class="theme-btn" aria-label="Change theme">🌙</button>
+                <a href="login.html" class="login-btn">Login</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <h1>Login</h1>
+
+            <form action="/login" method="POST" id="login-form" class="login-form">
+            <fieldset>
+                <legend>Enter your login and password</legend>
+                <label for="login">Login</label>
+                <input type="text" id="login" name="login" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+
+                <button type="submit" class="submit-btn">Login</button>
+                <p id="login-message"></p>
+            </fieldset>
+            </form>
+        </section>
+                <!-- sidebar -->
+        <aside>
+            <h2>Tags</h2>
+            <ul class="tags-list">
+                <li><a href="#">#tag1</a></li>
+                <li><a href="#">#news</a></li>
+                <li><a href="#">#design</a></li>
+                <li><a href="#">#tech</a></li>
+                <li><a href="tag.html">#math</a></li>
+            </ul>
+        </aside>
+    </main>
+
+    <!-- auxiliary info pages -->
+    <footer>
+        <nav aria-label="Footer navigation">
+            <ul class="footer-links">
+                <li><a href="contact.html">contact</a></li>
+                <li><a href="#">policy</a></li>
+                <li><a href="#">about</a></li>
+                <li><a href="#">faq</a></li>
+            </ul>
+        </nav>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

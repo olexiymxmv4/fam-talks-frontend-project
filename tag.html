@@ -13,7 +13,10 @@
             <img src="assets/img/logo.jpg" width="50" height="50" alt="">
             FAM-TALKS
             </a>            
-            <a href="login.html" class="login-btn">Login</a>
+            <div class="header-buttons">
+                <button id="theme-btn" class="theme-btn" aria-label="Change theme">🌙</button>
+                <a href="login.html" class="login-btn">Login</a>
+            </div>
         </div>
     </header>
 
@@ -23,7 +26,9 @@
                     <h2><a href="thread.html">Does anyone know how to solve this?</a><a href="tag.html">#math</a></h2>
                     <div class="thread-actions">
                         <button class="like-btn" aria-label="Like"></button>
+                        <span class="like-count">0</span>
                         <button class="dislike-btn" aria-label="Dislike"></button>
+                        <span class="dislike-count">0</span>
                     </div>
                 </article>
             </section>
@@ -54,6 +59,6 @@
         </nav>
     </footer>
 
-    
+    <script src="js/script.js"></script>
 </body>
 </html>
