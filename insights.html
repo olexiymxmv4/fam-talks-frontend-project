@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore global population and live weather data.">
+    <title>FAM-TALKS - Live Data</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/insights.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="brand-link">
+                <img src="assets/img/logo.jpg" width="50" height="50" alt="">
+                FAM-TALKS
+            </a>
+            <div class="header-buttons">
+                <button id="theme-btn" class="theme-btn" aria-label="Change theme">🌙</button>
+                <a href="login.html" class="login-btn">Login</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="insights-main">
+        <div class="insights-heading">
+            <a href="index.html" class="back-link">&larr; Back to discussions</a>
+            <h1>Live data</h1>
+            <p>Explore the latest global population estimate and current weather.</p>
+        </div>
+        <div id="react-root"></div>
+    </main>
+
+    <footer>
+        <nav aria-label="Footer navigation">
+            <ul class="footer-links">
+                <li><a href="index.html">discussions</a></li>
+                <li><a href="contact.html">contact</a></li>
+            </ul>
+        </nav>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script type="module" src="src/main.jsx"></script>
+</body>
+</html>

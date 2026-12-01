@@ -161,17 +161,6 @@ aside > h2 {
 .like-btn { background-color: #3b5998; }
 .dislike-btn { background-color: #ff3b3b; }
 
-/* FLOATING ELEMENTS (FLOAT) */
-.float-left {
-    float: left;
-    margin: 0 15px 15px 0;
-    border: 1px solid #ccc;
-}
-.float-right {
-    float: right;
-    margin: 0 0 15px 15px;
-    border: 1px solid #ccc;
-}
 .clearfix::after {
     content: "";
     display: table;
@@ -357,7 +346,7 @@ body > footer {
 
 @media screen and (max-width: 768px) {
     main {
-        grid-template-columns: 1fr; /* Switch to a single column on mobile */
+        grid-template-columns: 1fr;
     }
     .header-container {
         flex-direction: column;
