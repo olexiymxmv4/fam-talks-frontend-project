@@ -10,13 +10,15 @@
     <header>
         <div class="header-container">
             <a href="index.html" class="brand-link">
-            <img src="assets/img/logo.jpg" width="50" height="50" alt="">
+            <img class="brand-logo-light" src="assets/img/logo.jpg" width="50" height="50" alt="FAM-TALKS logo">
+            <img class="brand-logo-dark" src="assets/img/logoight.jpg" width="50" height="50" alt="FAM-TALKS logo">
             FAM-TALKS
             </a>            
             <div class="header-buttons">
                 <button id="theme-btn" class="theme-btn" aria-label="Change theme">🌙</button>
-                <a href="insights.html" class="login-btn">Live data</a>
-                <a href="login.html" class="login-btn">Login</a>
+                <a href="create.html" class="login-btn">Create a post</a>
+                <a href="livedata.html" class="login-btn">Live data</a>
+                <a href="login.html" class="login-btn" id="auth-link">Login</a>
             </div>
         </div>
     </header>
@@ -26,21 +28,12 @@
             <!-- search bar -->
             <form action="/search" method="GET" class="search-form">
                 <label for="search-input" class="sr-only">Search</label>
-                <input type="text" id="search-input" name="q" placeholder="Search threads...">
+                <input type="text" id="search-input" name="q" maxlength="100" placeholder="Search threads...">
                 <button type="submit" class="search-btn">Search</button>
             </form>
 
-            <article class="thread-card">
-                <h2><a href="thread.html">Does anyone know how to solve this?</a><a href="tag.html">#math</a></h2>
-                <div class="thread-actions">
-                    <button class="like-btn" aria-label="Like"></button>
-                    <span class="like-count">0</span>
-                    <button class="dislike-btn" aria-label="Dislike"></button>
-                    <span class="dislike-count">0</span>
-                </div>
-            </article>
-            <article class="thread-card">
-                <h2><a href="---">Thread Head 2</a></h2>
+            <article class="thread-card" data-thread-id="math">
+                <h2><a href="thread.html?id=math">Does anyone know how to solve this?</a> <a href="tag.html?tag=math">#math</a></h2>
                 <div class="thread-actions">
                     <button class="like-btn" aria-label="Like"></button>
                     <span class="like-count">0</span>
@@ -54,11 +47,14 @@
         <aside>
             <h2>Tags</h2>
             <ul class="tags-list">
-                <li><a href="#">#tag1</a></li>
-                <li><a href="#">#news</a></li>
-                <li><a href="#">#design</a></li>
-                <li><a href="#">#tech</a></li>
-                <li><a href="tag.html">#math</a></li>
+                <li><a href="tag.html?tag=it">#it</a></li>
+                <li><a href="tag.html?tag=ai">#ai</a></li>
+                <li><a href="tag.html?tag=uni">#uni</a></li>
+                <li><a href="tag.html?tag=routine">#routine</a></li>
+                <li><a href="tag.html?tag=news">#news</a></li>
+                <li><a href="tag.html?tag=design">#design</a></li>
+                <li><a href="tag.html?tag=tech">#tech</a></li>
+                <li><a href="tag.html?tag=math">#math</a></li>
             </ul>
         </aside>
     </main>
@@ -74,6 +70,6 @@
             </ul>
         </nav>
     </footer>
-    <script src="js/script.js"></script>
+    <script type="module" src="/js/script.js"></script>
 </body>
 </html>

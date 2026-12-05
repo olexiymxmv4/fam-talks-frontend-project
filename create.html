@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAM-TALKS - New thread</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="brand-link">
+                <img class="brand-logo-light" src="assets/img/logo.jpg" width="50" height="50" alt="FAM-TALKS logo">
+                <img class="brand-logo-dark" src="assets/img/logoight.jpg" width="50" height="50" alt="FAM-TALKS logo">
+                FAM-TALKS
+            </a>
+            <div class="header-buttons">
+                <button id="theme-btn" class="theme-btn" aria-label="Change theme">🌙</button>
+                <a href="create.html" class="login-btn">Create a post</a>
+                <a href="index.html" class="login-btn">Back</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="single-column">
+        <section>
+            <h1>Create a thread</h1>
+            <form id="thread-form" class="thread-form" novalidate>
+                <label for="thread-title">Title</label>
+                <input type="text" id="thread-title" name="title" maxlength="200" required placeholder="Thread title">
+
+                <label for="thread-text">Text</label>
+                <textarea id="thread-text" name="text" maxlength="2500" required rows="10" placeholder="Write your thread..."></textarea>
+                <div class="field-counter"><span id="thread-text-count">0</span>/2500</div>
+
+                <label for="thread-tags">Hashtags</label>
+                <input type="text" id="thread-tags" name="tags" maxlength="100" placeholder="#math, #news">
+
+                <label for="thread-media">Attach files</label>
+                <input type="file" id="thread-media" name="media" accept="image/*,video/*,audio/*" multiple>
+
+                <button type="submit" class="submit-btn">Post</button>
+                <p id="thread-message"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <nav aria-label="Footer navigation">
+            <ul class="footer-links">
+                <li><a href="contact.html">contact</a></li>
+                <li><a href="#">policy</a></li>
+                <li><a href="#">about</a></li>
+                <li><a href="#">faq</a></li>
+            </ul>
+        </nav>
+    </footer>
+    <script type="module" src="/js/script.js"></script>
+</body>
+</html>

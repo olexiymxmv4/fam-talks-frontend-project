@@ -10,60 +10,71 @@
     <header>
         <div class="header-container">
             <a href="index.html" class="brand-link">
-            <img src="assets/img/logo.jpg" width="50" height="50" alt="">
+            <img class="brand-logo-light" src="assets/img/logo.jpg" width="50" height="50" alt="FAM-TALKS logo">
+            <img class="brand-logo-dark" src="assets/img/logoight.jpg" width="50" height="50" alt="FAM-TALKS logo">
             FAM-TALKS
             </a>            
             <div class="header-buttons">
                 <button id="theme-btn" class="theme-btn" aria-label="Change theme">🌙</button>
-                <a href="login.html" class="login-btn">Login</a>
+                <a href="create.html" class="login-btn">Create a post</a>
+                <a href="login.html" class="login-btn" id="auth-link">Login</a>
             </div>
         </div>
     </header>
 
     <main>
         <article>
-            <h1>Does anyone know how to solve this?</h1>
-            <a href="tag.html">#math</a>
             <p class="thread-author">Posted by <strong>Admin</strong></p>
-            
-            <div>
-                <img src="assets/img/thread-math-screenshot.jpg" alt="Screenshot of the math problem" width="300" class="float-right">
-                <p>Hi guys. I've got that problem that has to be solved by tomorrow but i have no idea how to. Could y'all help me?</p>
-                <div class="clearfix"></div>
+            <div class="thread-body">
+                <h1>Does anyone know how to solve this?</h1>
+                <div id="thread-content">
+                    <img src="assets/img/thread-math-screenshot.jpg" alt="Screenshot of the math problem" width="300" class="thread-media">
+                    <p>Hi guys. I've got that problem that has to be solved by tomorrow but i have no idea how to. Could y'all help me?</p>
+                    <div class="clearfix"></div>
+                </div>
+                <div id="thread-tags"><a href="tag.html?tag=math">#math</a></div>
             </div>
 
             <section class="comments-section">
                 <h2>Comments</h2>
 
-                <form id="comment-form" class="comment-form">
-                    <label for="comment-author">Your name</label>
-                    <input type="text" id="comment-author" name="author" placeholder="Enter your name">
-                    <label for="comment-text">Add a comment</label>
-                    <textarea id="comment-text" name="comment" rows="4" placeholder="Write your comment..."></textarea>
-                    <button type="button" class="submit-btn">Post comment</button>
+                <form id="comment-form" class="comment-form" novalidate>
+                    <p class="comment-author-line">Posting as <strong id="comment-author">Guest</strong></p>
+                    <div class="comment-composer">
+                        <label for="comment-text" class="sr-only">Add a comment</label>
+                        <textarea id="comment-text" name="comment" rows="3" maxlength="2500" placeholder="Add a comment"></textarea>
+                        <div id="comment-attachment" class="comment-attachment" hidden>
+                            <span id="comment-attachment-name"></span>
+                            <button type="button" id="comment-remove-media" aria-label="Remove media">&times;</button>
+                        </div>
+                        <div class="comment-composer-toolbar">
+                            <label class="comment-media-btn" for="comment-media">
+                                Add a file
+                            </label>
+                            <input type="file" id="comment-media" name="media" accept="image/*,video/*,audio/*" multiple hidden>
+                            <div class="comment-composer-actions">
+                                <button type="button" id="comment-cancel" class="comment-cancel-btn">Cancel</button>
+                                <button type="submit" class="comment-submit-btn">Comment</button>
+                            </div>
+                        </div>
+                    </div>
                 </form>
 
-                <ol id="comments-list" class="comments-list">
-                    <li>
-                        <strong class="comment-author">Sam</strong>
-                        <p>Solved it lately. I'll DM you</p>
-                    </li>
-                    <li>
-                        <strong class="comment-author">Jordan</strong>
-                        <p>Looks scary...</p>
-                    </li>
-                </ol>
+                <div id="comments-list" class="comments-list"></div>
             </section>
         </article>
                 <!-- sidebar -->
         <aside>
             <h2>Tags</h2>
             <ul class="tags-list">
-                <li><a href="#">#tag1</a></li>
-                <li><a href="#">#news</a></li>
-                <li><a href="#">#design</a></li>
-                <li><a href="#">#tech</a></li>
-                <li><a href="tag.html">#math</a></li>
+                <li><a href="tag.html?tag=it">#it</a></li>
+                <li><a href="tag.html?tag=ai">#ai</a></li>
+                <li><a href="tag.html?tag=uni">#uni</a></li>
+                <li><a href="tag.html?tag=routine">#routine</a></li>
+                <li><a href="tag.html?tag=news">#news</a></li>
+                <li><a href="tag.html?tag=design">#design</a></li>
+                <li><a href="tag.html?tag=tech">#tech</a></li>
+                <li><a href="tag.html?tag=math">#math</a></li>
             </ul>
         </aside>
 
@@ -81,6 +92,6 @@
         </nav>
     </footer>
 
-    <script src="js/script.js"></script>
+    <script type="module" src="/js/script.js"></script>
 </body>
 </html>

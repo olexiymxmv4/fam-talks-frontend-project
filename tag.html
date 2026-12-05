@@ -3,45 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FAM-TALKS - #math </title>
+    <title>FAM-TALKS - Tagged threads</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <header>
         <div class="header-container">
             <a href="index.html" class="brand-link">
-            <img src="assets/img/logo.jpg" width="50" height="50" alt="">
+            <img class="brand-logo-light" src="assets/img/logo.jpg" width="50" height="50" alt="FAM-TALKS logo">
+            <img class="brand-logo-dark" src="assets/img/logoight.jpg" width="50" height="50" alt="FAM-TALKS logo">
             FAM-TALKS
             </a>            
             <div class="header-buttons">
                 <button id="theme-btn" class="theme-btn" aria-label="Change theme">🌙</button>
-                <a href="login.html" class="login-btn">Login</a>
+                <a href="create.html" class="login-btn">Create a post</a>
+                <a href="login.html" class="login-btn" id="auth-link">Login</a>
             </div>
         </div>
     </header>
 
         <main>
-            <section>
-                <article class="thread-card">
-                    <h2><a href="thread.html">Does anyone know how to solve this?</a><a href="tag.html">#math</a></h2>
-                    <div class="thread-actions">
-                        <button class="like-btn" aria-label="Like"></button>
-                        <span class="like-count">0</span>
-                        <button class="dislike-btn" aria-label="Dislike"></button>
-                        <span class="dislike-count">0</span>
-                    </div>
-                </article>
+            <section id="tagged-threads">
+                <h1 id="tag-heading">Threads</h1>
             </section>
 
         <!-- sidebar -->
         <aside>
             <h2>Tags</h2>
             <ul class="tags-list">
-                <li><a href="#">#tag1</a></li>
-                <li><a href="#">#news</a></li>
-                <li><a href="#">#design</a></li>
-                <li><a href="#">#tech</a></li>
-                <li><a href="tag.html">#math</a></li>
+                <li><a href="tag.html?tag=it">#it</a></li>
+                <li><a href="tag.html?tag=ai">#ai</a></li>
+                <li><a href="tag.html?tag=uni">#uni</a></li>
+                <li><a href="tag.html?tag=routine">#routine</a></li>
+                <li><a href="tag.html?tag=news">#news</a></li>
+                <li><a href="tag.html?tag=design">#design</a></li>
+                <li><a href="tag.html?tag=tech">#tech</a></li>
+                <li><a href="tag.html?tag=math">#math</a></li>
             </ul>
         </aside>
 
@@ -59,6 +56,6 @@
         </nav>
     </footer>
 
-    <script src="js/script.js"></script>
+    <script type="module" src="/js/script.js"></script>
 </body>
 </html>

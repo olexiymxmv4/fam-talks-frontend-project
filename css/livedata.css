@@ -1,19 +1,19 @@
-.insights-main {
+.livedata-main {
     display: block;
     max-width: 1200px;
     padding: 32px 20px 48px;
 }
 
-.insights-heading {
+.livedata-heading {
     margin-bottom: 28px;
 }
 
-.insights-heading h1 {
+.livedata-heading h1 {
     margin: 12px 0 4px;
     font-size: clamp(2rem, 5vw, 3rem);
 }
 
-.insights-heading p,
+.livedata-heading p,
 .data-caption,
 .source-note {
     color: #666;
@@ -124,10 +124,10 @@
     border: 3px solid #d5dced;
     border-top-color: #3b5998;
     border-radius: 50%;
-    animation: insights-spin 0.8s linear infinite;
+    animation: livedata-spin 0.8s linear infinite;
 }
 
-@keyframes insights-spin {
+@keyframes livedata-spin {
     to {
         transform: rotate(360deg);
     }
@@ -187,7 +187,7 @@ body.dark .data-card {
     background: #2b2b2b;
 }
 
-body.dark .insights-heading p,
+body.dark .livedata-heading p,
 body.dark .data-caption,
 body.dark .source-note,
 body.dark .loading-state,

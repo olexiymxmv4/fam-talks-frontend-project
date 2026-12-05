@@ -11,11 +11,12 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: resolve(rootDirectory, "index.html"),
-        insights: resolve(rootDirectory, "insights.html"),
+        livedata: resolve(rootDirectory, "livedata.html"),
         thread: resolve(rootDirectory, "thread.html"),
         tag: resolve(rootDirectory, "tag.html"),
         contact: resolve(rootDirectory, "contact.html"),
         login: resolve(rootDirectory, "login.html"),
+        create: resolve(rootDirectory, "create.html"),
       },
     },
   },
