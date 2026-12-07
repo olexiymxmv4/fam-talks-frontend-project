@@ -17,51 +17,14 @@
             <div class="header-buttons">
                 <button id="theme-btn" class="theme-btn" aria-label="Change theme">🌙</button>
                 <a href="create.html" class="login-btn">Create a post</a>
-                <a href="login.html" class="login-btn" id="auth-link">Login</a>
+                <!--ssr-auth-->
             </div>
         </div>
     </header>
 
     <main>
         <article>
-            <p class="thread-author">Posted by <strong>Admin</strong></p>
-            <div class="thread-body">
-                <h1>Does anyone know how to solve this?</h1>
-                <div id="thread-content">
-                    <img src="assets/img/thread-math-screenshot.jpg" alt="Screenshot of the math problem" width="300" class="thread-media">
-                    <p>Hi guys. I've got that problem that has to be solved by tomorrow but i have no idea how to. Could y'all help me?</p>
-                    <div class="clearfix"></div>
-                </div>
-                <div id="thread-tags"><a href="tag.html?tag=math">#math</a></div>
-            </div>
-
-            <section class="comments-section">
-                <h2>Comments</h2>
-
-                <form id="comment-form" class="comment-form" novalidate>
-                    <p class="comment-author-line">Posting as <strong id="comment-author">Guest</strong></p>
-                    <div class="comment-composer">
-                        <label for="comment-text" class="sr-only">Add a comment</label>
-                        <textarea id="comment-text" name="comment" rows="3" maxlength="2500" placeholder="Add a comment"></textarea>
-                        <div id="comment-attachment" class="comment-attachment" hidden>
-                            <span id="comment-attachment-name"></span>
-                            <button type="button" id="comment-remove-media" aria-label="Remove media">&times;</button>
-                        </div>
-                        <div class="comment-composer-toolbar">
-                            <label class="comment-media-btn" for="comment-media">
-                                Add a file
-                            </label>
-                            <input type="file" id="comment-media" name="media" accept="image/*,video/*,audio/*" multiple hidden>
-                            <div class="comment-composer-actions">
-                                <button type="button" id="comment-cancel" class="comment-cancel-btn">Cancel</button>
-                                <button type="submit" class="comment-submit-btn">Comment</button>
-                            </div>
-                        </div>
-                    </div>
-                </form>
-
-                <div id="comments-list" class="comments-list"></div>
-            </section>
+            <!--ssr-thread-->
         </article>
                 <!-- sidebar -->
         <aside>

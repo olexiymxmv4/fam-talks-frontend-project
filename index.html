@@ -18,29 +18,14 @@
                 <button id="theme-btn" class="theme-btn" aria-label="Change theme">🌙</button>
                 <a href="create.html" class="login-btn">Create a post</a>
                 <a href="livedata.html" class="login-btn">Live data</a>
-                <a href="login.html" class="login-btn" id="auth-link">Login</a>
+                <!--ssr-auth-->
             </div>
         </div>
     </header>
 
     <main>
         <section>
-            <!-- search bar -->
-            <form action="/search" method="GET" class="search-form">
-                <label for="search-input" class="sr-only">Search</label>
-                <input type="text" id="search-input" name="q" maxlength="100" placeholder="Search threads...">
-                <button type="submit" class="search-btn">Search</button>
-            </form>
-
-            <article class="thread-card" data-thread-id="math">
-                <h2><a href="thread.html?id=math">Does anyone know how to solve this?</a> <a href="tag.html?tag=math">#math</a></h2>
-                <div class="thread-actions">
-                    <button class="like-btn" aria-label="Like"></button>
-                    <span class="like-count">0</span>
-                    <button class="dislike-btn" aria-label="Dislike"></button>
-                    <span class="dislike-count">0</span>
-                </div>
-            </article>
+            <!--ssr-index-->
         </section>
 
         <!-- sidebar -->
