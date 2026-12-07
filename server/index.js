@@ -1,19 +1,30 @@
 import fs from "node:fs";
 import path from "node:path";
-import crypto from "node:crypto";
 import express from "express";
 import cookieParser from "cookie-parser";
-import multer from "multer";
+import swaggerUi from "swagger-ui-express";
 import { createServer as createViteServer } from "vite";
 import { initData, readData, writeData } from "./storage.js";
 import { hashPassword, checkPassword, createToken } from "./auth.js";
+import {
+    addComment,
+    commentExists,
+    findThread,
+    findThreads,
+    getCommentsPage,
+    normalizeTag,
+    removeFiles,
+    toMedia,
+    toggleReaction,
+    uploadMedia,
+    uploadsDir
+} from "./helpers.js";
+import api from "./api.js";
 
 const root = process.cwd();
 const port = Number(process.env.PORT) || 3000;
-const uploadsDir = path.join(root, "uploads");
-const commentsPerPage = 5;
-const mediaExtensions = [".jpg", ".jpeg", ".png", ".gif", ".webp", ".mp4", ".webm", ".mp3", ".wav", ".ogg"];
 const loginPattern = /^[a-zA-Z0-9][\w.-]{2,49}$/;
+const openapi = JSON.parse(fs.readFileSync(path.join(root, "server", "openapi.json"), "utf-8"));
 
 const messages = {
     bad_login: "Login must contain 3-50 letters, digits, dots, dashes or underscores.",
@@ -29,42 +40,6 @@ const messages = {
 };
 
 initData();
-fs.mkdirSync(uploadsDir, { recursive: true });
-
-const upload = multer({
-    storage: multer.diskStorage({
-        destination: uploadsDir,
-        filename: (req, file, done) => {
-            const extension = path.extname(file.originalname).toLowerCase();
-            done(null, `${Date.now()}-${crypto.randomBytes(4).toString("hex")}${extension}`);
-        }
-    }),
-    limits: { fileSize: 5 * 1024 * 1024, files: 5 },
-    fileFilter: (req, file, done) => {
-        const extension = path.extname(file.originalname).toLowerCase();
-        const allowed = /^(image|video|audio)\//.test(file.mimetype) && mediaExtensions.includes(extension);
-        done(allowed ? null : new Error("bad_file"), allowed);
-    }
-});
-
-function uploadMedia(req, res, next) {
-    upload.array("media", 5)(req, res, (error) => {
-        req.uploadError = Boolean(error);
-        next();
-    });
-}
-
-function toMedia(files = []) {
-    return files.map((file) => ({
-        type: file.mimetype,
-        name: file.originalname,
-        url: `/uploads/${file.filename}`
-    }));
-}
-
-function removeFiles(files = []) {
-    files.forEach((file) => fs.rmSync(file.path, { force: true }));
-}
 
 function getTheme(req) {
     if (req.cookies.theme === "dark" || req.cookies.theme === "light") {
@@ -76,25 +51,6 @@ function getTheme(req) {
 
 function safeBack(value, fallback = "/") {
     return typeof value === "string" && /^\/(?![/\\])/.test(value) ? value : fallback;
-}
-
-function withReactions(item, votesById, user) {
-    const votes = votesById[item.id] || {};
-    const values = Object.values(votes);
-    return {
-        ...item,
-        likes: values.filter((value) => value === "like").length,
-        dislikes: values.filter((value) => value === "dislike").length,
-        reaction: user ? votes[user] || null : null
-    };
-}
-
-function byPopularity(first, second) {
-    return second.likes - first.likes || first.dislikes - second.dislikes;
-}
-
-function normalizeTag(tag) {
-    return String(tag).replace(/^#/, "").trim().toLowerCase();
 }
 
 function startSession(res, login) {
@@ -134,6 +90,7 @@ const app = express();
 
 app.use(cookieParser());
 app.use(express.urlencoded({ extended: false }));
+app.use(express.json());
 app.use("/uploads", express.static(uploadsDir));
 app.use(["/data", "/server"], (req, res) => res.status(404).send("Not found"));
 
@@ -144,13 +101,12 @@ app.use((req, res, next) => {
     next();
 });
 
+app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(openapi));
+app.use("/api", api);
+
 app.get(["/", "/index.html"], async (req, res) => {
     const q = typeof req.query.q === "string" ? req.query.q.trim().slice(0, 100) : "";
-    const reactions = readData("reactions");
-    const threads = readData("threads")
-        .filter((thread) => thread.title.toLowerCase().includes(q.toLowerCase()))
-        .map((thread) => withReactions(thread, reactions.threads, req.user))
-        .sort(byPopularity);
+    const threads = findThreads({ q, user: req.user });
 
     await renderPage(req, res, "index.html", (render) => ({
         index: render.renderIndex({ threads, q, back: req.originalUrl })
@@ -159,11 +115,7 @@ app.get(["/", "/index.html"], async (req, res) => {
 
 app.get(["/tag", "/tag.html"], async (req, res) => {
     const tag = normalizeTag(req.query.tag || "math");
-    const reactions = readData("reactions");
-    const threads = readData("threads")
-        .filter((thread) => thread.tags.some((threadTag) => normalizeTag(threadTag) === tag))
-        .map((thread) => withReactions(thread, reactions.threads, req.user))
-        .sort(byPopularity);
+    const threads = findThreads({ tag, user: req.user });
 
     await renderPage(req, res, "tag.html", (render) => ({
         title: `FAM-TALKS - #${tag}`,
@@ -173,7 +125,7 @@ app.get(["/tag", "/tag.html"], async (req, res) => {
 
 app.get(["/thread", "/thread.html"], async (req, res) => {
     const id = String(req.query.id || "math");
-    const thread = readData("threads").find((item) => item.id === id);
+    const thread = findThread(id);
     if (!thread) {
         await renderPage(req, res, "thread.html", (render) => ({
             title: "FAM-TALKS - Not found",
@@ -182,20 +134,14 @@ app.get(["/thread", "/thread.html"], async (req, res) => {
         return;
     }
 
-    const reactions = readData("reactions");
-    const comments = readData("comments");
-    const allComments = (Object.hasOwn(comments, id) ? comments[id] : [])
-        .map((comment) => withReactions(comment, reactions.comments, req.user))
-        .sort(byPopularity);
-    const pages = Math.max(1, Math.ceil(allComments.length / commentsPerPage));
-    const page = Math.min(Math.max(Number.parseInt(req.query.page, 10) || 1, 1), pages);
+    const { comments, page, pages, total } = getCommentsPage(id, req.query.page, req.user);
 
     await renderPage(req, res, "thread.html", (render) => ({
         title: `FAM-TALKS - ${thread.title}`,
         thread: render.renderThread({
             thread,
-            comments: allComments.slice((page - 1) * commentsPerPage, page * commentsPerPage),
-            total: allComments.length,
+            comments,
+            total,
             page,
             pages,
             user: req.user,
@@ -208,7 +154,7 @@ app.get(["/thread", "/thread.html"], async (req, res) => {
 app.post("/threads/:id/comments", uploadMedia, (req, res) => {
     const id = req.params.id;
     const back = `/thread.html?id=${encodeURIComponent(id)}`;
-    if (!readData("threads").some((thread) => thread.id === id)) {
+    if (!findThread(id)) {
         removeFiles(req.files);
         res.status(404).send("Thread not found");
         return;
@@ -225,19 +171,12 @@ app.post("/threads/:id/comments", uploadMedia, (req, res) => {
         return;
     }
 
-    const comments = readData("comments");
-    comments[id] = comments[id] || [];
-    comments[id].push({
-        id: `comment-${Date.now()}-${crypto.randomBytes(3).toString("hex")}`,
-        author: req.user || "Guest",
+    const { count } = addComment(id, {
         text,
         media: toMedia(req.files),
-        createdAt: new Date().toISOString()
+        author: req.user || "Guest"
     });
-    writeData("comments", comments);
-
-    const pages = Math.ceil(comments[id].length / commentsPerPage);
-    res.redirect(`${back}&page=${pages}#comments`);
+    res.redirect(`${back}&page=${Math.ceil(count / 5)}#comments`);
 });
 
 function react(group, exists) {
@@ -248,32 +187,15 @@ function react(group, exists) {
             return;
         }
         const type = req.body?.type;
-        const id = req.params.id;
-        if ((type !== "like" && type !== "dislike") || !exists(id)) {
-            res.redirect(back);
-            return;
+        if ((type === "like" || type === "dislike") && exists(req.params.id)) {
+            toggleReaction(group, req.params.id, req.user, type);
         }
-
-        const reactions = readData("reactions");
-        const votes = Object.hasOwn(reactions[group], id) ? reactions[group][id] : {};
-        if (votes[req.user] === type) {
-            delete votes[req.user];
-        } else {
-            votes[req.user] = type;
-        }
-        reactions[group][id] = votes;
-        writeData("reactions", reactions);
         res.redirect(back);
     };
 }
 
-app.post("/threads/:id/react", react("threads", (id) =>
-    readData("threads").some((thread) => thread.id === id)
-));
-
-app.post("/comments/:id/react", react("comments", (id) =>
-    Object.values(readData("comments")).flat().some((comment) => comment.id === id)
-));
+app.post("/threads/:id/react", react("threads", (id) => Boolean(findThread(id))));
+app.post("/comments/:id/react", react("comments", commentExists));
 
 app.get(["/create", "/create.html"], async (req, res) => {
     if (!req.user) {
@@ -399,8 +321,12 @@ app.post("/submit-contact", (req, res) => {
     res.redirect("/contact.html?sent=1");
 });
 
-app.get(["/livedata", "/livedata.html"], async (req, res) => {
-    await renderPage(req, res, "livedata.html");
+app.get(["/livedata", "/livedata.html"], (req, res) => {
+    res.redirect("/app/live");
+});
+
+app.get(["/app", "/app/*splat"], async (req, res) => {
+    await renderPage(req, res, "app.html");
 });
 
 app.use(vite.middlewares);
@@ -411,4 +337,5 @@ app.use((req, res) => {
 
 app.listen(port, () => {
     console.log(`FAM-TALKS is running on http://localhost:${port}`);
+    console.log(`API docs: http://localhost:${port}/api/docs`);
 });

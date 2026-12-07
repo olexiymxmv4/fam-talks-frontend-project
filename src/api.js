@@ -18,6 +18,9 @@ export async function fetchJson(url, { signal, timeoutMs = 10000 } = {}) {
 
   try {
     const response = await fetch(url, { signal: controller.signal });
+    if (response.status === 404) {
+      throw new Error("Nothing was found here.");
+    }
     if (!response.ok) {
       throw new Error(`The server returned HTTP ${response.status}.`);
     }
@@ -44,4 +47,26 @@ export async function fetchJson(url, { signal, timeoutMs = 10000 } = {}) {
       signal.removeEventListener("abort", abortFromParent);
     }
   }
+}
+
+export async function postData(url, body) {
+  const isForm = body instanceof FormData;
+  let response;
+  try {
+    response = await fetch(url, {
+      method: "POST",
+      headers: isForm ? undefined : { "Content-Type": "application/json" },
+      body: isForm ? body : JSON.stringify(body),
+    });
+  } catch {
+    throw new Error("Network error. Check your connection and try again.");
+  }
+
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const error = new Error(data.error || `The server returned HTTP ${response.status}.`);
+    error.status = response.status;
+    throw error;
+  }
+  return data;
 }

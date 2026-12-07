@@ -1,17 +1,17 @@
 import { Fragment } from "react";
 
 export function tagHref(tag) {
-  return `tag.html?tag=${encodeURIComponent(tag.replace(/^#/, "").toLowerCase())}`;
+  return `/tag.html?tag=${encodeURIComponent(tag.replace(/^#/, "").toLowerCase())}`;
 }
 
 export function threadHref(id) {
-  return `thread.html?id=${encodeURIComponent(id)}`;
+  return `/thread.html?id=${encodeURIComponent(id)}`;
 }
 
 export function AuthLink({ user }) {
   if (!user) {
     return (
-      <a href="login.html" className="login-btn" id="auth-link">
+      <a href="/login.html" className="login-btn" id="auth-link">
         Login
       </a>
     );
@@ -19,7 +19,7 @@ export function AuthLink({ user }) {
 
   return (
     <>
-      <a href="login.html" className="login-btn" id="auth-link" data-user={user} title="Log out">
+      <a href="/login.html" className="login-btn" id="auth-link" data-user={user} title="Log out">
         {user}
       </a>
       <form id="logout-form" method="POST" action="/logout" hidden></form>

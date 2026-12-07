@@ -1,0 +1,220 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "FAM-TALKS API",
+    "version": "1.0.0",
+    "description": "REST API for threads, comments and reactions. Reactions need the sid cookie, which is set after logging in on /login.html."
+  },
+  "servers": [{ "url": "/api" }],
+  "tags": [
+    { "name": "Threads" },
+    { "name": "Comments" },
+    { "name": "Users" }
+  ],
+  "paths": {
+    "/me": {
+      "get": {
+        "tags": ["Users"],
+        "summary": "Current user",
+        "responses": {
+          "200": {
+            "description": "Logged in user or null",
+            "content": { "application/json": { "schema": { "type": "object", "properties": { "user": { "type": "string", "nullable": true } } } } }
+          }
+        }
+      }
+    },
+    "/tags": {
+      "get": {
+        "tags": ["Threads"],
+        "summary": "All hashtags used in threads",
+        "responses": {
+          "200": {
+            "description": "List of tags",
+            "content": { "application/json": { "schema": { "type": "array", "items": { "type": "string" } } } }
+          }
+        }
+      }
+    },
+    "/threads": {
+      "get": {
+        "tags": ["Threads"],
+        "summary": "List threads sorted by likes",
+        "parameters": [
+          { "name": "q", "in": "query", "schema": { "type": "string" }, "description": "Search in titles" },
+          { "name": "tag", "in": "query", "schema": { "type": "string" }, "description": "Filter by hashtag" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Threads",
+            "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Thread" } } } }
+          }
+        }
+      }
+    },
+    "/threads/{id}": {
+      "get": {
+        "tags": ["Threads"],
+        "summary": "Get one thread",
+        "parameters": [{ "$ref": "#/components/parameters/Id" }],
+        "responses": {
+          "200": { "description": "Thread", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Thread" } } } },
+          "404": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
+    "/threads/{id}/comments": {
+      "get": {
+        "tags": ["Comments"],
+        "summary": "Comments of a thread, page by page",
+        "parameters": [
+          { "$ref": "#/components/parameters/Id" },
+          { "name": "page", "in": "query", "schema": { "type": "integer", "default": 1 } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "default": 5, "maximum": 20 } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Page of comments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "comments": { "type": "array", "items": { "$ref": "#/components/schemas/Comment" } },
+                    "page": { "type": "integer" },
+                    "pages": { "type": "integer" },
+                    "total": { "type": "integer" }
+                  }
+                }
+              }
+            }
+          },
+          "404": { "$ref": "#/components/responses/Error" }
+        }
+      },
+      "post": {
+        "tags": ["Comments"],
+        "summary": "Add a comment",
+        "parameters": [{ "$ref": "#/components/parameters/Id" }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "comment": { "type": "string" },
+                  "media": { "type": "array", "items": { "type": "string", "format": "binary" } }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Created comment", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Comment" } } } },
+          "400": { "$ref": "#/components/responses/Error" },
+          "404": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
+    "/threads/{id}/react": {
+      "post": {
+        "tags": ["Threads"],
+        "summary": "Like or dislike a thread (same type again removes it)",
+        "parameters": [{ "$ref": "#/components/parameters/Id" }],
+        "requestBody": { "$ref": "#/components/requestBodies/Reaction" },
+        "responses": {
+          "200": { "$ref": "#/components/responses/Reactions" },
+          "400": { "$ref": "#/components/responses/Error" },
+          "401": { "$ref": "#/components/responses/Error" },
+          "404": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
+    "/comments/{id}/react": {
+      "post": {
+        "tags": ["Comments"],
+        "summary": "Like or dislike a comment",
+        "parameters": [{ "$ref": "#/components/parameters/Id" }],
+        "requestBody": { "$ref": "#/components/requestBodies/Reaction" },
+        "responses": {
+          "200": { "$ref": "#/components/responses/Reactions" },
+          "400": { "$ref": "#/components/responses/Error" },
+          "401": { "$ref": "#/components/responses/Error" },
+          "404": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "Id": { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+    },
+    "requestBodies": {
+      "Reaction": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": { "type": "object", "properties": { "type": { "type": "string", "enum": ["like", "dislike"] } } }
+          }
+        }
+      }
+    },
+    "responses": {
+      "Error": {
+        "description": "Error",
+        "content": { "application/json": { "schema": { "type": "object", "properties": { "error": { "type": "string" } } } } }
+      },
+      "Reactions": {
+        "description": "New reaction counts",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "id": { "type": "string" },
+                "likes": { "type": "integer" },
+                "dislikes": { "type": "integer" },
+                "reaction": { "type": "string", "nullable": true }
+              }
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Media": {
+        "type": "object",
+        "properties": { "type": { "type": "string" }, "name": { "type": "string" }, "url": { "type": "string" } }
+      },
+      "Thread": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "text": { "type": "string" },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "media": { "type": "array", "items": { "$ref": "#/components/schemas/Media" } },
+          "author": { "type": "string" },
+          "createdAt": { "type": "string", "format": "date-time" },
+          "likes": { "type": "integer" },
+          "dislikes": { "type": "integer" },
+          "reaction": { "type": "string", "nullable": true }
+        }
+      },
+      "Comment": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "author": { "type": "string" },
+          "text": { "type": "string" },
+          "media": { "type": "array", "items": { "$ref": "#/components/schemas/Media" } },
+          "createdAt": { "type": "string", "format": "date-time" },
+          "likes": { "type": "integer" },
+          "dislikes": { "type": "integer" },
+          "reaction": { "type": "string", "nullable": true }
+        }
+      }
+    }
+  }
+}

@@ -1,13 +1,27 @@
 import { createRoot } from "react-dom/client";
-import PopulationWidget from "./components/PopulationWidget.jsx";
-import WeatherWidget from "./components/WeatherWidget.jsx";
+import { BrowserRouter, NavLink, Route, Routes } from "react-router-dom";
+import ThreadsPage from "./pages/ThreadsPage.jsx";
+import ThreadPage from "./pages/ThreadPage.jsx";
+import LiveDataPage from "./pages/LiveDataPage.jsx";
+import NotFoundPage from "./pages/NotFoundPage.jsx";
 
 function App() {
   return (
-    <div className="data-grid">
-      <PopulationWidget />
-      <WeatherWidget />
-    </div>
+    <BrowserRouter basename="/app">
+      <nav className="app-nav" aria-label="App navigation">
+        <NavLink to="/" end>
+          Threads
+        </NavLink>
+        <NavLink to="/live">Live data</NavLink>
+      </nav>
+      <Routes>
+        <Route path="/" element={<ThreadsPage />} />
+        <Route path="/tag/:tag" element={<ThreadsPage />} />
+        <Route path="/thread/:id" element={<ThreadPage />} />
+        <Route path="/live" element={<LiveDataPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
